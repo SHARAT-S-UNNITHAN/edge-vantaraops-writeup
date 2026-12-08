@@ -1,0 +1,57 @@
+================================================================================
+ EDGE (VantaraOps) — ANSWERS
+ Target: 10.1.52.62   Host: VANTARAOPS
+================================================================================
+
+Host / service facts
+--------------------
+Hostname ........................ VANTARAOPS (EC2AMAZ-RF8VAN5)
+OS .............................. Windows Server 2025 Build 26100 (x64)
+Workgroup / domain .............. VantaraOps
+Open ports ...................... 135, 445, 3389, 5985, 49670
+Writable SMB share .............. VantaraOps (READ,WRITE)
+
+Credentials
+-----------
+[Given]     jmorris .................... Fabricat!on2024
+            -> low privilege; member of "Remote Management Users"; NOT admin.
+[Found]     svc_vdi .................... V@ntara#Ops1
+            -> recovered from Microsoft Edge in-memory saved passwords
+               (EdgeSnapper); same value is also hard-coded in
+               C:\Program Files\Vantara\OperationsPortal\VantaraOpsPortal.cs
+            -> kiosk account (Remote Desktop Users)
+[Found]     svc_vdi_mgmt ............... 56tyghbn%^TYGHBN
+            -> stored in C:\Users\svc_vdi.VANTARAOPS\Documents\putty.conf
+            -> LOCAL ADMINISTRATOR (Administrators group)
+
+Task / Q&A
+----------
+Q: What is the Edge browser technique used to obtain the svc_vdi password?
+A: Microsoft Edge keeps all saved passwords in cleartext in process memory at
+   startup. Abuse it with EdgeSnapper while running as jmorris.
+
+Q: What is the password for svc_vdi?
+A: V@ntara#Ops1
+
+Q: How do you escape the VDI kiosk?
+A: Contact Support -> click the Vendor Support Portal link (opens Edge as
+   svc_vdi) -> use the browser file dialog / address bar to launch
+   C:\Windows\System32\cmd.exe -> terminal as svc_vdi.
+
+Q: Where is the svc_vdi_mgmt credential found?
+A: C:\Users\svc_vdi.VANTARAOPS\Documents\putty.conf (PuTTY session "VDI-MGMT")
+
+Q: What is the password for svc_vdi_mgmt?
+A: 56tyghbn%^TYGHBN
+
+Q: Is svc_vdi_mgmt an administrator?
+A: Yes — member of the local Administrators group.
+
+Q: What is the root flag?
+A: 1ts_N0t_a_BuG_1ts_a_F3atur3
+   (file: C:\Users\Administrator\Desktop\root.txt, UTF-16LE with BOM + CRLF)
+
+FINAL FLAG
+----------
+1ts_N0t_a_BuG_1ts_a_F3atur3
+================================================================================

