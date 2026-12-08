@@ -196,3 +196,33 @@ is included.
 
 Done against an authorised lab environment for a writeup. Use only on systems
 you own or have explicit permission to test.
+
+---
+
+## 📝 Further Reading & Author
+
+<div align="center">
+
+### 👤 Written by **Sharat S Unnithan**
+
+*Security Researcher · CTF Player · Writeup Author*
+
+[![Medium](https://img.shields.io/badge/Medium-Read%20the%20Full%20Writeup-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@sharatsunnithan3/hack-smarter-labs-edge-from-a-windows-vdi-kiosk-to-administrator-958a745ba536)
+[![GitHub](https://img.shields.io/badge/GitHub-edge--vantaraops--writeup-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SHARAT-S-UNNITHAN/edge-vantaraops-writeup.git)
+
+</div>
+
+> 📖 **Medium Article:** [Hack Smarter Labs — Edge: From a Windows VDI Kiosk to Administrator](https://medium.com/@sharatsunnithan3/hack-smarter-labs-edge-from-a-windows-vdi-kiosk-to-administrator-958a745ba536)
+>
+> 💻 **GitHub Repository:** [SHARAT-S-UNNITHAN/edge-vantaraops-writeup](https://github.com/SHARAT-S-UNNITHAN/edge-vantaraops-writeup.git)
+>
+> *If this walkthrough helped you, consider ⭐ starring the repo and giving the Medium article a clap — it really helps!*
+
+---
+
+<div align="center">
+<sub>© Sharat S Unnithan — Shared for educational purposes. Happy hacking! 🚀</sub>
+</div>
+
+---
+
