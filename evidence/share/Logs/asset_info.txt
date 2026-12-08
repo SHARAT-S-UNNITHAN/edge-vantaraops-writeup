@@ -1,0 +1,7 @@
+Vantara Industries IT
+Asset: VANTARA-WS04
+User: jmorris
+OS: Windows 11 Pro 23H2
+Last patched: 2026-04-21
+AV: Windows Defender ? Definitions current
+Domain: VANTARA

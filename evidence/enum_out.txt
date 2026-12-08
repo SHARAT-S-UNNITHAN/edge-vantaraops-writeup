@@ -1,0 +1,65 @@
+=== ENUM START 12/08/2026 05:45:02 ===
+### WHOAMI
+vantaraops\jmorris
+### PRIV
+
+PRIVILEGES INFORMATION
+----------------------
+
+Privilege Name                Description                    State  
+============================= ============================== =======
+SeChangeNotifyPrivilege       Bypass traverse checking       Enabled
+SeIncreaseWorkingSetPrivilege Increase a process working set Enabled
+### SVC REG VantaraMonitor
+Start=2 ObjectName=LocalSystem ImagePath=C:\ProgramData\Vantara\Monitor\VantaraMonitor.exe Type=16
+FailureActions=
+FailureActionsOnNonCrashFailures=
+### ACL Monitor DIR
+C:\ProgramData\Vantara\Monitor VANTARAOPS\svc_vdi:(OI)(CI)(F)
+                               NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                               BUILTIN\Administrators:(I)(OI)(CI)(F)
+                               CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+                               BUILTIN\Users:(I)(OI)(CI)(RX)
+                               BUILTIN\Users:(I)(CI)(WD,AD,WEA,WA)
+
+Successfully processed 1 files; Failed processing 0 files
+### svc_vdi STARTUP ACL
+C:\Users\svc_vdi\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                                                                               BUILTIN\Administrators:(I)(OI)(CI)(F)
+                                                                               BUILTIN\Users:(I)(RX)
+                                                                               BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+                                                                               Everyone:(I)(RX)
+                                                                               Everyone:(I)(OI)(CI)(IO)(GR,GE)
+
+Successfully processed 1 files; Failed processing 0 files
+### TRY WRITE svc_vdi STARTUP
+WRITE FAIL: Access to the path 'C:\Users\svc_vdi\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\zz_test.txt' is denied.
+### ALL VANTARA SERVICES
+MDCoreSvc | LocalSystem | 2 | "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26030.3011-0\MpDefenderCoreService.exe"
+VantaraMonitor | LocalSystem | 2 | C:\ProgramData\Vantara\Monitor\VantaraMonitor.exe
+WdNisSvc | NT AUTHORITY\LocalService | 3 | "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26030.3011-0\NisSrv.exe"
+WinDefend | LocalSystem | 2 | "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26030.3011-0\MsMpEng.exe"
+### TASKS mentioning Monitor/Vantara
+-- Vantara_WorkstationHealthCheck
+TaskName:                             \Vantara_WorkstationHealthCheck
+Task To Run:                          cmd.exe /c "C:\VantaraOps\Scripts\workstation_health.bat"
+Run As User:                          jmorris
+Schedule Type:                        One Time Only, Minute 
+Repeat: Every:                        0 Hour(s), 1 Minute(s)
+-- Vantara_EdgeSetup
+TaskName:                             \Vantara_EdgeSetup
+Task To Run:                          C:\ProgramData\Vantara\EdgeSeeder\EdgeCredSeeder.exe 
+Run As User:                          jmorris
+Schedule Type:                        At logon time
+Repeat: Every:                        N/A
+-- Vantara_ProfileSetup
+TaskName:                             \Vantara_ProfileSetup
+Task To Run:                          powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\ProgramData\Vantara\cred_seed.ps1"
+Run As User:                          jmorris
+Schedule Type:                        At logon time
+Repeat: Every:                        N/A
+### PORTAL LOGS
+### EDGE PROFILE default/Login Data existence
+MISS C:\Users\svc_vdi\AppData\Local\Microsoft\Edge\User Data\Default\Login Data
+FOUND C:\Users\Default\AppData\Local\Microsoft\Edge\User Data\Default\Login Data 51200
+=== ENUM END ===

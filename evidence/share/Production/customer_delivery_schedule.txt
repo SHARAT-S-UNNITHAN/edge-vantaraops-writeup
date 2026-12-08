@@ -1,0 +1,12 @@
+﻿Vantara Industries — Customer Delivery Schedule (Confidential)
+2026-05-09
+
+Customer                     Part                        Qty    Ship Date     Contract
+Lockheed Martin              Al-7075 Aero Bracket Mk3   2,000  2026-05-14  LM-2024-A17
+General Dynamics             Ti-64 Hydraulic Housing     2,100  2026-05-14  GD-2024-B03
+Parker Hannifin              SS-316 Valve Body           2,000  2026-05-21 PH-2024-C11
+Boeing                       IN-718 Turbine Disk Blank    500  2026-05-16  BA-2024-D22
+Raytheon Technologies        Al-7075 Wing Spar Bracket   1,200  2026-05-18  RT-2024-E08
+
+ITAR NOTICE: These shipments may be subject to ITAR export controls.
+Contact legal@vantara-industries.com before any re-export.

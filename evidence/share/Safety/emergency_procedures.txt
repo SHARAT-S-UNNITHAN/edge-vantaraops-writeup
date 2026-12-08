@@ -1,0 +1,29 @@
+﻿Vantara Industries — Emergency Procedures (Plant 2)
+Posted: Building A lobby, break room, all machine entrances
+
+FIRE / EVACUATION
+  Pull nearest alarm station
+  Exit via marked routes — assembly point: parking lot north gate
+  Call 911 then notify Security ext 4911
+
+MEDICAL EMERGENCY
+  Call 911 immediately
+  First aid kits: break room, QC office, maintenance bay
+  AED: break room (wall mount, left of water fountain)
+
+CHEMICAL SPILL (coolant / cutting fluid)
+  Don PPE (goggles, gloves, apron)
+  Contain with absorbent from spill kit (maintenance bay)
+  Notify EHS (sbell ext 4310) within 1 hour
+  SDS binders at each CNC cell
+
+POWER OUTAGE
+  Controlled shutdown sequence per machine SOP
+  Do not restart CNC without supervisor approval
+  UPS provides 15 min for controlled shutdown
+
+IT INCIDENT (ransomware / data breach)
+  Disconnect affected machine from network immediately
+  Do NOT power off (preserve memory forensics)
+  Call IT helpdesk ext 4400 — escalates to agriffin
+  Do NOT pay ransom without legal approval

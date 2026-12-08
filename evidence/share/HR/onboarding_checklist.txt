@@ -1,0 +1,17 @@
+﻿Vantara Industries — Onboarding Checklist
+New Employee: ___________________  Start Date: ___________________
+Manager: ____________________     Department: ___________________
+
+[ ] Badge issued — Security (Building A, Room 104)
+[ ] Domain account created — IT (helpdesk@vantara-industries.com / ext 4400)
+[ ] VPN token issued — IT (Duo Security — download app before day 1)
+[ ] Workstation assigned and imaged — IT
+[ ] HIPAA / data handling training — HR portal (mandatory, due day 14)
+[ ] Safety orientation — EHS (Sandra Bell, ext 4310) — mandatory day 1
+[ ] Plant floor walkthrough with supervisor
+[ ] Ops Portal access requested (svc_vdi kiosk if workstation not ready)
+[ ] Payroll direct deposit form — HR portal
+[ ] Emergency contact form — HR portal
+[ ] Benefits enrollment (30-day window from start date)
+
+Questions: smitchell@vantara-industries.com / ext 4200

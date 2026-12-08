@@ -1,0 +1,19 @@
+﻿VANTARA INDUSTRIES — CHANGE REQUEST FORM
+CR Number: CR-2024-______
+Date: ________________   Requested by: ________________   Dept: ________________
+
+Description of change:
+___________________________________________________________________________
+
+Business justification:
+___________________________________________________________________________
+
+Risk assessment (Low / Medium / High): _______
+Rollback plan: ___________________________________________________________
+
+Approvals required:
+  [ ] Supervisor: _________________________   Date: ___________
+  [ ] IT (if systems impacted): ___________   Date: ___________
+  [ ] Plant Manager (if >4hr downtime): ___   Date: ___________
+
+Submit to: helpdesk@vantara-industries.com with subject "Change Request CR-2024-XXXX"

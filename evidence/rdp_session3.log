@@ -1,0 +1,31 @@
+[14:05:39:636] [5992:00001768] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Using /p is insecure
+[14:05:39:636] [5992:00001768] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Passing credentials or secrets via command line might expose these in the process list
+[14:05:39:636] [5992:00001768] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Consider using one of the following (more secure) alternatives:
+[14:05:39:636] [5992:00001768] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - /args-from: pipe in arguments from stdin, file, file descriptor or environment variable
+[14:05:39:636] [5992:00001768] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - /from-stdin pass the credential via stdin
+[14:05:39:636] [5992:00001768] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - set environment variable FREERDP_ASKPASS to have a gui tool query for credentials
+[14:05:39:645] [5992:0000176a] [WARN][com.freerdp.client.x11] - [load_map_from_xkbfile]:     : keycode: 0x08 -> no RDP scancode found
+[14:05:39:645] [5992:0000176a] [WARN][com.freerdp.client.x11] - [load_map_from_xkbfile]: ZEHA: keycode: 0x5d -> no RDP scancode found
+[14:05:40:501] [5992:0000176a] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Certificate not checked, /cert:ignore in use.
+[14:05:40:501] [5992:0000176a] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] This prevents MITM attacks from being detected!
+[14:05:40:501] [5992:0000176a] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Avoid using this unless in a secure LAN (=no internet) environment
+[14:05:40:591] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [krb_log_context_encryption]: fn (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:40:702] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [krb5glue_get_init_creds]: krb5_init_creds_get (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:40:702] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5glue_get_init_creds (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:40:794] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [krb_log_context_encryption]: fn (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:40:878] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [krb5glue_get_init_creds]: krb5_init_creds_get (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:40:878] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5glue_get_init_creds (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:41:715] [5992:0000176a] [ERROR][com.freerdp.core.transport] - [transport_read_layer]: BIO_read returned a system error 104: Connection reset by peer
+[14:05:41:715] [5992:0000176a] [ERROR][com.freerdp.core] - [transport_read_layer]: ERRCONNECT_CONNECT_TRANSPORT_FAILED [0x0002000D]
+[14:05:42:574] [5992:0000176a] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Certificate not checked, /cert:ignore in use.
+[14:05:42:574] [5992:0000176a] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] This prevents MITM attacks from being detected!
+[14:05:42:574] [5992:0000176a] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Avoid using this unless in a secure LAN (=no internet) environment
+[14:05:42:657] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [krb_log_context_encryption]: fn (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:42:745] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [krb5glue_get_init_creds]: krb5_init_creds_get (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:42:745] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5glue_get_init_creds (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:42:828] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [krb_log_context_encryption]: fn (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:42:908] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [krb5glue_get_init_creds]: krb5_init_creds_get (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:42:908] [5992:0000176a] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5glue_get_init_creds (Cannot find KDC for realm "VANTARAOPS" [-1765328230])
+[14:05:43:743] [5992:0000176a] [ERROR][com.freerdp.core.transport] - [transport_read_layer]: BIO_read returned a system error 104: Connection reset by peer
+[14:05:43:743] [5992:0000176a] [ERROR][com.freerdp.core] - [transport_read_layer]: ERRCONNECT_CONNECT_TRANSPORT_FAILED [0x0002000D]
+[14:05:43:743] [5992:0000176a] [ERROR][com.freerdp.core] - [freerdp_connect]: freerdp_post_connect failed

@@ -1,0 +1,23 @@
+﻿VANTARA INDUSTRIES — NCR FORM
+NCR Number: NCR-2024-______
+Date: ________________   Raised by: ________________   Machine: ________________
+
+Part number / WO: ________________   Lot: ________________   Qty affected: ______
+
+Nonconformance description:
+___________________________________________________________________________
+
+Disposition (circle): USE-AS-IS / REWORK / SCRAP / RETURN TO SUPPLIER
+
+Root cause (preliminary):
+___________________________________________________________________________
+
+Corrective action:
+___________________________________________________________________________
+
+Signatures:
+  QC Inspector: _______________________   Date: ___________
+  Quality Engineer: ___________________   Date: ___________
+  Supervisor: _________________________   Date: ___________
+
+Submit completed form to lchen@vantara-industries.com

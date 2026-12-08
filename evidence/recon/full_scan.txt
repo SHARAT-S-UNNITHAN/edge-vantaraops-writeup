@@ -1,0 +1,7 @@
+# Nmap 7.991 scan initiated Mon Dec  7 13:52:56 2026 as: /usr/lib/nmap/nmap --privileged -Pn -sS -T4 -oN /home/shrdx/Edge/full_scan.txt 10.200.135.17
+Nmap scan report for 10.200.135.17
+Host is up.
+All 1000 scanned ports on 10.200.135.17 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+
+# Nmap done at Mon Dec  7 13:54:38 2026 -- 1 IP address (1 host up) scanned in 101.79 seconds

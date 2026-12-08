@@ -1,0 +1,22 @@
+# Nmap 7.991 scan initiated Mon Dec  7 13:52:47 2026 as: /usr/lib/nmap/nmap --privileged -Pn -p 22,25,53,80,110,139,143,443,445,993,995,3306,3389,5900,8080 -T4 -oN /home/shrdx/Edge/target_ports.txt 10.200.135.17
+Nmap scan report for 10.200.135.17
+Host is up.
+
+PORT     STATE    SERVICE
+22/tcp   filtered ssh
+25/tcp   filtered smtp
+53/tcp   filtered domain
+80/tcp   filtered http
+110/tcp  filtered pop3
+139/tcp  filtered netbios-ssn
+143/tcp  filtered imap
+443/tcp  filtered https
+445/tcp  filtered microsoft-ds
+993/tcp  filtered imaps
+995/tcp  filtered pop3s
+3306/tcp filtered mysql
+3389/tcp filtered ms-wbt-server
+5900/tcp filtered vnc
+8080/tcp filtered http-proxy
+
+# Nmap done at Mon Dec  7 13:52:50 2026 -- 1 IP address (1 host up) scanned in 3.59 seconds

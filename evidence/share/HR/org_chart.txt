@@ -1,0 +1,48 @@
+﻿Vantara Industries — Plant 2 Org Chart
+2026-05-09
+
+CEO: Robert Hargrove (rhargrove) — HQ
+CFO: Patricia Chen (pchen)       — HQ
+HR Director: Sarah Mitchell (smitchell) — HQ
+
+Plant Manager: Brad Thompson (bthompson)
+  |
+  +-- Production Supervisor: James Morris (jmorris)
+  |     +-- CNC Operators: mpatel, rwilliams, skuppa, hfoster, cnguyen
+  |     +-- CNC Programmer: Claire Brown (cbrown)
+  |     +-- Production Planner: Lewis Hall (lhall)
+  |     +-- Scheduler: Evan Wood (ewood)
+  |
+  +-- Quality Engineer: Linda Chen (lchen)
+  |     +-- QC Inspectors: aokafor, twalker
+  |     +-- Metrology Techs: eromero, jkim
+  |
+  +-- Maintenance Tech: Tony Ricci (tricci)
+  |
+  +-- EHS Coordinator: Sandra Bell (sbell)
+  |
+  +-- Facilities Tech: Mark Reynolds (mreynolds)
+  |     +-- Electrician: Paul Webb (pwebb)
+  |     +-- Facilities Coord: Janet Carter (jcarter)
+  |
+  +-- Inventory Coord: Gary Lee (glee)
+        +-- Parts Clerk: Amanda Price (aprice)
+        +-- Receiving: Joe Sullivan (jsullivan)
+        +-- Shipping: Karen Baker (kbaker)
+        +-- Forklift: Diego Flores (dflores)
+
+IT (reports to HQ):
+  Systems Admin: Aaron Griffin (agriffin)
+  Network Tech: Tina Pham (tpham)
+  IT Support: Ryan Harris (rharris)
+  Helpdesk: Diana Stewart (dstewart)
+
+Finance (reports to CFO):
+  Accountant: Laura Collins (lcollins)
+  Payroll: Mike Turner (mturner)
+  Purchasing: Greg Wilson (gwilson)
+
+Engineering:
+  Mfg Engineer: Teresa Jimenez (tjimenez)
+  Design Engineer: Barry Young (byoung)
+  Doc Control: Nancy Scott (nscott)

@@ -1,0 +1,279 @@
+=== whoami === 
+vantaraops\svc_vdi
+=== MONITOR DIR === 
+ Volume in drive C is Windows
+ Volume Serial Number is 7EC2-1A39
+
+ Directory of C:\ProgramData\Vantara\Monitor
+
+05/10/2026  01:10 PM    <DIR>          .
+05/10/2026  12:32 PM    <DIR>          ..
+05/09/2026  04:38 PM             3,584 VantaraMonitor.exe
+               1 File(s)          3,584 bytes
+               2 Dir(s)   8,427,454,464 bytes free
+=== TASKLIST MONITOR === 
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+VantaraMonitor.exe            2644 Services                   0     13,364 K
+=== TRY COPY OVER EXE === 
+The process cannot access the file because it is being used by another process.
+        0 file(s) copied.
+=== COPY EXIT === 
+1 
+=== SD === 
+
+D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+=== ADMIN DESKTOP === 
+ Volume in drive C is Windows
+ Volume Serial Number is 7EC2-1A39
+
+ Directory of C:\Users\Administrator
+
+File Not Found
+=== VANTARA PROGRAMDATA === 
+ Volume in drive C is Windows
+ Volume Serial Number is 7EC2-1A39
+
+ Directory of C:\ProgramData\Vantara
+
+05/10/2026  12:32 PM    <DIR>          .
+05/09/2026  11:29 AM    <DIR>          ..
+05/09/2026  04:53 PM    <DIR>          EdgeSeeder
+05/09/2026  04:52 PM               936 kiosk_lockdown.cmd
+05/10/2026  01:10 PM    <DIR>          Monitor
+               1 File(s)            936 bytes
+
+ Directory of C:\ProgramData\Vantara\EdgeSeeder
+
+05/09/2026  04:53 PM    <DIR>          .
+05/10/2026  12:32 PM    <DIR>          ..
+05/09/2026  04:53 PM            12,030 EdgeCredSeeder.cs
+               1 File(s)         12,030 bytes
+
+ Directory of C:\ProgramData\Vantara\Monitor
+
+05/10/2026  01:10 PM    <DIR>          .
+05/10/2026  12:32 PM    <DIR>          ..
+05/09/2026  04:38 PM             3,584 VantaraMonitor.exe
+               1 File(s)          3,584 bytes
+
+     Total Files Listed:
+               3 File(s)         16,550 bytes
+               8 Dir(s)   8,427,450,368 bytes free
+=== SCHTASKS MONITOR === 
+HostName:                             VANTARAOPS
+TaskName:                             \VantaraOpsPortal
+Task To Run:                          C:\Program Files\Vantara\OperationsPortal\VantaraOpsPortal.exe 
+HostName:                             VANTARAOPS
+TaskName:                             \VantaraOpsPortalKiosk
+Task To Run:                          powershell.exe -WindowStyle Hidden -Command "taskkill /f /im explorer.exe; Start-Process 'C:\Program Files\Vantara\OperationsPortal\VantaraOpsPortal.exe'"
+HostName:                             VANTARAOPS
+TaskName:                             \Vantara_KioskLockdown
+Task To Run:                          cmd.exe /c "C:\ProgramData\Vantara\kiosk_lockdown.cmd"
+HostName:                             VANTARAOPS
+TaskName:                             \Vantara_KioskShellSetup
+Task To Run:                          reg.exe add "HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v Shell /t REG_SZ /d "C:\Program Files\Vantara\OperationsPortal\VantaraOpsPortal.exe" /f
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+Comment:                              The Microsoft-Windows-DiskDiagnosticResolver warns users about faults reported by hard disks that support the Self Monitoring and Reporting Technology (S.M.A.R.T.) standard. This task is triggered automatically by the Diagnostic Policy Service when a S.
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+TaskName:                             \Microsoft\Windows\PLA\Server Manager Performance Monitor
+Task To Run:                          %systemroot%\system32\rundll32.exe %systemroot%\system32\pla.dll,PlaHost "Server Manager Performance Monitor" "$(Arg0)"
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+TaskName:                             \Microsoft\Windows\TextServicesFramework\MsCtfMonitor
+Comment:                              TextServicesFramework monitor task
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+HostName:                             VANTARAOPS
+=== DONE === 

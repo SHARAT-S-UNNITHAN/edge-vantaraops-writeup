@@ -1,0 +1,8 @@
+[14:05:09:821] [5961:00001749] [ERROR][com.freerdp.client.common.cmdline] - [parseSubOptions]: option off not handled
+[14:05:09:821] [5961:00001749] [ERROR][com.freerdp.client.common.cmdline] - [freerdp_client_command_line_post_filter_int]: Command line parsing failed at 'kerberos' value 'off' [-1002]
+[14:05:09:821] [5961:00001749] [ERROR][com.winpr.commandline] - [CommandLineParseArgumentsA]: Failed at index 7 [<censored: build with -DWITH_DEBUG_UTILS_CMDLINE_DUMP=ON for details>]: PostFilter rule could not be applied
+
+xfreerdp - A Free Remote Desktop Protocol Implementation
+To show full command line help type
+xfreerdp /?
+

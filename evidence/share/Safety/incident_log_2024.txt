@@ -1,0 +1,15 @@
+﻿Vantara Industries — Safety Incident Log (Plant 2) 2024
+EHS Coordinator: Sandra Bell (sbell)
+
+Date        Type              Description                          Severity   Status
+2024-01-14  Near Miss         Forklift — pedestrian near miss      MEDIUM     Closed / retrained
+2024-02-08  First Aid         Laceration — CNC chip, right hand    LOW        Closed / bandaged
+2024-03-02  Near Miss         Coolant spill — slip hazard          LOW        Closed / cleaned
+2024-03-29  Property Damage   Dropped tool — cracked floor tile    LOW        Closed / repaired
+
+YTD incidents: 4   OSHA recordables: 1 (Feb 8)
+Last safety walk: 2026-05-02
+Next safety audit: 2026-05-12 07:00
+
+PPE requirements posted at all machine entrances.
+Report incidents immediately to sbell@vantara-industries.com / ext 4310.

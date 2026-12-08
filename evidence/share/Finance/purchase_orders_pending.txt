@@ -1,0 +1,11 @@
+﻿Vantara Industries — Purchase Orders Pending Approval
+2026-05-09 — Purchasing: Greg Wilson (gwilson)
+
+PO-2024-0441   Ti-64 billet 4" dia x 24"    Qty: 200 pcs   $41,600    PENDING
+PO-2024-0442   Carbide end mill 1/4"         Qty: 50 ea     $1,875     APPROVED
+PO-2024-0443   Blaser B-Cool 755 coolant     Qty: 10 gal    $340       APPROVED
+PO-2024-0444   Replacement servo motor       Qty: 1 ea      $8,200     PENDING
+PO-2024-0445   PPE restock (gloves, glasses) Qty: bulk      $620       APPROVED
+
+Approvals over $5,000 require Plant Manager sign-off (bthompson).
+Approvals over $25,000 require CFO sign-off (pchen).

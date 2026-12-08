@@ -1,0 +1,14 @@
+# Nmap 7.991 scan initiated Mon Dec  7 13:55:36 2026 as: /usr/lib/nmap/nmap --privileged -Pn -p 5900,5432,27017,6379,27018,28017 -sV -oN /home/shrdx/Edge/other_ports.txt 10.200.135.17
+Nmap scan report for 10.200.135.17
+Host is up.
+
+PORT      STATE    SERVICE    VERSION
+5432/tcp  filtered postgresql
+5900/tcp  filtered vnc
+6379/tcp  filtered redis
+27017/tcp filtered mongod
+27018/tcp filtered mongod
+28017/tcp filtered mongod
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Mon Dec  7 13:55:40 2026 -- 1 IP address (1 host up) scanned in 3.71 seconds

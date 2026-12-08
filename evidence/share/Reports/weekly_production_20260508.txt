@@ -1,0 +1,9 @@
+Vantara Industries ? Production Report
+Week ending: 2026-05-08
+Facility: Plant 2 ? CNC Division
+ 
+Line A  | Parts produced: 1,842 | Defect rate: 0.3%
+Line B  | Parts produced: 2,105 | Defect rate: 0.1%
+Line C  | Parts produced: 1,690 | Defect rate: 0.5%
+ 
+Shift supervisor sign-off: J. Morris

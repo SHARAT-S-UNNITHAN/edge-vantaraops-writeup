@@ -1,0 +1,18 @@
+﻿Vantara Industries — Network Diagram Notes (Plant 2)
+Last updated: 2026-04-25 by tpham
+
+Subnets:
+  10.10.10.0/24   — Corporate LAN (workstations, servers)
+  10.10.20.0/24   — OT/SCADA network (CNC controllers, PLCs) — air-gapped
+  10.10.30.0/24   — Guest WiFi — internet only, no LAN access
+  10.10.40.0/24   — Management (IPMI, switches, OOB) — IT only
+
+Open services (internal):
+  SMB/445    — VANTARA-FS01 (authenticated), workstations (IPC$ null session OK per policy)
+  RPC/135    — all hosts
+  WinRM/5985 — workstations (selected users), servers
+  RDP/3389   — servers only (jump host required)
+  SNMP/161   — PRTG polling from 10.10.10.50
+
+Note: IPC$ anonymous access enabled on workstations for legacy scan compatibility.
+      svc_scan account used for authenticated enumeration of all hosts.

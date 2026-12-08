@@ -1,0 +1,14 @@
+﻿Vantara Industries — Production Schedule Week 19 / 2024
+Planner: Lewis Hall (lhall)   Updated: 2026-05-09 16:53
+
+WO-8841   CNC-01   Al-7075 Aero Bracket Mk3     2,000 pcs   Due Mon   ON TRACK
+WO-8842   CNC-02   Ti-64 Hydraulic Housing       2,100 pcs   Due Mon   ON TRACK
+WO-8843   CNC-03   SS-316 Valve Body (reseq'd)  1,400 pcs   Due Wed   REVISED
+WO-8844   CNC-04   Al-6061 Rib Plate             1,800 pcs   Due Thu   AT RISK
+WO-8845   CNC-01   IN-718 Turbine Disk Blank      500 pcs   Due Fri   SCHEDULED
+WO-8846   CNC-02   Al-7075 Wing Spar Bracket     1,200 pcs   Due Fri   SCHEDULED
+
+Notes:
+  WO-8843 resequenced due to Ti-64 stock — delivery confirmed Thu from MRO.
+  WO-8844 at risk pending CNC-04 PM completion (Tony Ricci ETA Thu 14:30).
+  Overtime preapproved for Thu/Fri nights — sign-up in break room.

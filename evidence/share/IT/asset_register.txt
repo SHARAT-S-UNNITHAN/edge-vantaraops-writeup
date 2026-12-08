@@ -1,0 +1,26 @@
+﻿Vantara Industries — IT Asset Register (Plant 2)
+Generated: 2026-05-09
+
+WORKSTATIONS
+Hostname          User        OS                      IP            Last Seen
+VANTARA-WS01      tricci      Windows 11 Pro 23H2     10.10.10.101  2026-05-08
+VANTARA-WS02      lchen       Windows 11 Pro 23H2     10.10.10.102  2026-05-08
+VANTARA-WS03      dkowalski   Windows 11 Pro 23H2     10.10.10.103  2026-05-08
+VANTARA-WS04      jmorris     Windows 11 Pro 23H2     10.10.10.104  2026-05-09
+VANTARA-WS05      bthompson   Windows 11 Pro 23H2     10.10.10.105  2026-05-07
+VANTARA-KIOSK01   svc_vdi     Windows 10 LTSC 2021    10.10.10.120  2026-05-09
+VANTARA-KIOSK02   svc_vdi     Windows 10 LTSC 2021    10.10.10.121  2026-05-09
+
+SERVERS
+VANTARA-FS01      (file)      Windows Server 2022     10.10.10.10
+VANTARA-DC01      (AD/DNS)    Windows Server 2022     10.10.10.11
+VANTARA-APP01     (apps)      Windows Server 2019     10.10.10.12
+
+SERVICE ACCOUNTS (do not use for interactive logon)
+svc_backup   — Veeam agent         — backup.vantara-industries.local
+svc_report   — Report automation   — scheduled tasks on VANTARA-APP01
+svc_scan     — Nessus scanner      — read-only network enumeration
+svc_monitor  — PRTG agent          — SNMP + WMI polling
+svc_deploy   — Ansible/SCCM        — software deployment
+svc_vdi      — Ops Portal kiosk    — VANTARA-KIOSK01, KIOSK02
+asrep_svc    — Legacy scan svc     — DEPRECATED — pending decom (INC0039201)

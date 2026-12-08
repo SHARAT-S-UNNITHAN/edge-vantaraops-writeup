@@ -1,0 +1,11 @@
+# Nmap 7.991 scan initiated Mon Dec  7 13:56:36 2026 as: /usr/lib/nmap/nmap --privileged -Pn -p- -T4 --min-rate 2000 -oN /home/shrdx/Edge/ports.txt 10.1.52.62
+Nmap scan report for 10.1.52.62
+Host is up (0.28s latency).
+Not shown: 65531 filtered tcp ports (no-response)
+PORT      STATE SERVICE
+135/tcp   open  msrpc
+445/tcp   open  microsoft-ds
+3389/tcp  open  ms-wbt-server
+49670/tcp open  unknown
+
+# Nmap done at Mon Dec  7 13:57:42 2026 -- 1 IP address (1 host up) scanned in 66.60 seconds

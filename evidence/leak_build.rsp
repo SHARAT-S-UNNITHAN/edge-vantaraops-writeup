@@ -1,0 +1,14 @@
+  /target:winexe
+  /optimize+
+  /out:VantaraOpsPortal.exe                                             
+  /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Fram
+  ework\.NETFramework\v4.8\PresentationFramework.dll"                   
+  /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Fram
+  ework\.NETFramework\v4.8\PresentationCore.dll"                        
+  /reference:"C:\Program Files (x86)\Reference              
+  Assemblies\Microsoft\Framework\.NETFramework\v4.8\WindowsBase.dll"    
+  /reference:"C:\Program Files (x86)\Reference
+  Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Xaml.dll"    
+  /reference:System.dll                                     
+  /reference:System.Core.dll                                            
+  VantaraOpsPortal.cs  

@@ -1,0 +1,10 @@
+﻿Vantara Industries — Helpdesk Ticket Log (Recent)
+2026-05-09
+
+INC0044112  jmorris     LOW     Ops Portal not launching on WS04            IN PROGRESS
+INC0044001  svc_backup  MEDIUM  Weak password reported by plant staff        IN PROGRESS
+INC0043998  mpatel      LOW     Keyboard replacement — CNC-01 workstation    CLOSED
+INC0043887  tricci      LOW     Printer offline — 10.10.10.25               CLOSED
+INC0043801  lchen       LOW     VPN token reset                             CLOSED
+INC0039201  asrep_svc   HIGH    Legacy acct pre-auth disabled — decom req   IN PROGRESS
+INC0038774  bthompson   LOW     New monitor request — Plant Manager office   CLOSED

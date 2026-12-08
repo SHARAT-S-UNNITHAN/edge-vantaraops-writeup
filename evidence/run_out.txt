@@ -1,0 +1,32 @@
+=== WHOAMI === 
+vantaraops\svc_vdi
+=== PRIV === 
+
+PRIVILEGES INFORMATION
+----------------------
+
+Privilege Name                Description                    State   
+============================= ============================== ========
+SeChangeNotifyPrivilege       Bypass traverse checking       Enabled 
+SeIncreaseWorkingSetPrivilege Increase a process working set Disabled
+=== STOP === 
+[SC] OpenService FAILED 5:
+
+Access is denied.
+
+=== STATE === 
+
+SERVICE_NAME: VantaraMonitor 
+        TYPE               : 10  WIN32_OWN_PROCESS  
+        STATE              : 2  START_PENDING 
+                                (STOPPABLE, NOT_PAUSABLE, ACCEPTS_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+=== CANNOT STOP - restarting to be safe === 
+[SC] StartService: OpenService FAILED 5:
+
+Access is denied.
+
+=== DONE === 
